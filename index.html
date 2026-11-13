@@ -968,6 +968,24 @@ input:focus,select:focus,textarea:focus{
 
 
 /* ==========================================================
+   AJUSTES V2.2: fechas y horas en iPhone
+   Los selectores nativos de Safari traen su propio ancho y alto y se
+   salían del recuadro. Con esto respetan el ancho del campo.
+   ========================================================== */
+input[type="date"],input[type="time"],input[type="month"]{
+  -webkit-appearance:none; appearance:none;
+  display:block; width:100%; min-width:0; max-width:100%;
+  min-height:43px; line-height:1.2; text-align:left;
+}
+input[type="date"]::-webkit-date-and-time-value,
+input[type="time"]::-webkit-date-and-time-value,
+input[type="month"]::-webkit-date-and-time-value{
+  text-align:left; margin:0; min-height:1.2em;
+}
+/* sin doble línea entre una lista y la sección que sigue */
+.ledger > .row:last-child{border-bottom:none;}
+
+/* ==========================================================
    AJUSTES V2.1
    - un solo rojo en toda la app
    - letra más legible
@@ -999,6 +1017,14 @@ nav button{font-size:13px;}
   .row-sub{font-size:12px;}
   .field label{font-size:11px;}
   .day-time{gap:8px;}
+
+  /* Los campos de fecha ocupan todo el ancho para que no se pisen con el de al lado */
+  .field:has(input[type="date"]),
+  .field:has(input[type="month"]){min-width:100% !important; max-width:none !important;}
+
+  /* Filas de Asistencia y Pagos: la etiqueta no se estira y "Eliminar" queda a la derecha */
+  .row > .badge{align-self:flex-start;}
+  .row > .icon-btn{align-self:flex-end;}
   .day-time input{min-width:0; flex:1 1 auto; width:100%; max-width:132px; padding:9px 8px;}
 }
 </style>
