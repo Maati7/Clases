@@ -1036,33 +1036,33 @@ nav button{font-size:13px;}
 .postit{
   position:fixed; z-index:30;
   display:flex; flex-direction:column;
-  background:#fdeb9c; color:#4a3b20;
+  background:#f6dcda; color:#5b1f28;
   border-radius:3px 3px 16px 3px;
-  box-shadow:0 14px 30px rgba(73,55,20,.18),0 2px 5px rgba(73,55,20,.10);
+  box-shadow:0 14px 30px rgba(80,30,35,.18),0 2px 5px rgba(80,30,35,.10);
 }
-.postit-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:11px 14px 9px; background:#f8df7c; border-radius:3px 3px 0 0;}
-.postit-head h2{margin:0; font-size:15px; letter-spacing:-.02em; color:#4a3b20;}
+.postit-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:11px 14px 9px; background:#ecc3c1; border-radius:3px 3px 0 0;}
+.postit-head h2{margin:0; font-size:15px; letter-spacing:-.02em; color:#5b1f28;}
 .postit textarea{
   flex:1 1 auto; width:100%; min-height:0; resize:none;
   padding:12px 14px; border:0; border-radius:0; background:transparent; box-shadow:none;
-  color:#4a3b20; font-size:15px; line-height:1.5;
+  color:#5b1f28; font-size:15px; line-height:1.5;
 }
 .postit textarea:focus{background:transparent; border:0; box-shadow:none;}
-.postit textarea::placeholder{color:#7d6a3c; opacity:1;}
-.postit-status{min-height:26px; padding:0 14px 9px; font-size:11px; color:#6d5a2c;}
-#postit-close{border:0; background:transparent; color:#4a3b20; font-size:22px; line-height:1; width:36px; height:36px; margin:-8px -9px -8px 0; cursor:pointer;}
+.postit textarea::placeholder{color:#81505a; opacity:1;}
+.postit-status{min-height:26px; padding:0 14px 9px; font-size:11px; color:#743c46;}
+#postit-close{border:0; background:transparent; color:#5b1f28; font-size:22px; line-height:1; width:36px; height:36px; margin:-8px -9px -8px 0; cursor:pointer;}
 #postit-open{
   position:fixed; z-index:30; right:16px; bottom:calc(18px + env(safe-area-inset-bottom, 0px));
   min-height:46px; padding:0 17px; border:0; border-radius:4px 4px 14px 4px;
-  background:#f8df7c; color:#4a3b20; font:inherit; font-size:14px; font-weight:700; cursor:pointer;
-  box-shadow:0 8px 20px rgba(73,55,20,.24);
+  background:#ecc3c1; color:#5b1f28; font:inherit; font-size:14px; font-weight:700; cursor:pointer;
+  box-shadow:0 8px 20px rgba(80,30,35,.24);
 }
 #postit-open:focus-visible,#postit-close:focus-visible{outline:2px solid var(--v2-red); outline-offset:2px;}
-@media(min-width:1260px){
-  .postit{top:28px; left:calc(50% + 426px); width:min(260px, calc(50vw - 446px)); height:min(420px, calc(100vh - 56px));}
+@media(min-width:1180px){
+  .postit{position:static; height:270px;}
   #postit-open,#postit-close{display:none;}
 }
-@media(max-width:1259px){
+@media(max-width:1179px){
   .postit{right:16px; bottom:calc(18px + env(safe-area-inset-bottom, 0px)); width:min(340px, calc(100vw - 32px)); height:min(380px, 60vh);}
   .postit:not(.open){display:none;}
   .postit.open + #postit-open{display:none;}
@@ -1070,16 +1070,141 @@ nav button{font-size:13px;}
   body{padding-bottom:88px;}
 }
 
-/* Copia de seguridad: centrada y del mismo ancho que el cuaderno */
-@media(min-width:601px){
-  .backup-footer{width:100%; max-width:820px; margin:18px auto 0; padding:0; box-sizing:border-box;}
-  .backup-footer[open]{padding:0 20px 18px;}
+/* ==========================================================
+   V3: ESCRITORIO
+   En la compu: menú a la izquierda y columna derecha con el
+   post-it y lo que falta cobrar. En el celu: una sola columna.
+   ========================================================== */
+[hidden]{display:none !important;}
+.vh{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
+.ic{display:none; flex:none;}
+.side,.rail{display:contents;}
+.side-foot{display:none;}
+.stage{min-width:0;}
+.panel{margin:0 0 20px; padding:18px 20px; border:1px solid #e6dcd2; border-radius:14px; background:#fffdfa;}
+.panel .calc-title{margin:0 0 12px;}
+.panel-head{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 14px; margin-bottom:10px;}
+.panel-head .calc-title{margin:0;}
+.panel .select-student{margin-top:0;}
+.panel .ledger{border-top:0;}
+.calc-box{margin:0 0 20px; border-radius:14px;}
+.page-head{display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:14px 28px; margin-bottom:22px;}
+.page-head h2.section-title{margin:0;}
+.page-head .row-sub{margin:4px 0 0;}
+.row-sub,.row-note{color:#74675f; font-size:13px;}
+.month-stats .month-nav{justify-content:flex-start; margin:0 0 8px; font-size:13px; font-weight:650; gap:8px;}
+.month-stats .month-nav button,.wk-nav button,.panel-head .month-nav button{min-width:34px; min-height:34px; border:1px solid #dfd4ca; border-radius:8px; background:#fffefa; color:var(--v2-red); font-size:17px; cursor:pointer;}
+.month-nav button:disabled{opacity:.35; cursor:default;}
+.panel-head .month-nav{margin:0;}
+.panel-head select{width:auto; max-width:100%;}
+.month-stats dl{display:flex; gap:26px; margin:0;}
+.month-stats dl div{display:flex; flex-direction:column;}
+.month-stats dd{margin:0; font-family:'Fraunces',Georgia,serif; font-size:21px; font-weight:600; letter-spacing:-.02em; white-space:nowrap;}
+.month-stats dt{font-size:13px; color:#74675f; white-space:nowrap;}
+.cls{display:grid; grid-template-columns:62px minmax(0,1fr) auto; align-items:center; gap:10px 12px; padding:13px 0; border-top:1px solid #ece3da;}
+.cls-time{font-family:'Fraunces',Georgia,serif; font-size:20px; font-weight:600;}
+.cls .att-buttons{margin:0; display:flex; gap:7px;}
+.cls .att-btn{flex:0 1 auto; padding:9px 13px; font-size:13px;}
+.move-form{grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px; padding:14px; border-radius:11px; background:#f7f0e9;}
+.move-form .field{flex:1 1 150px; max-width:210px;}
+.move-form p{flex-basis:100%; margin:0;}
+.wk-nav{display:flex; gap:6px;}
+.wk{display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:9px;}
+.wk-day{display:flex; flex-direction:column; gap:8px; min-height:132px; padding:11px 10px; border:1px solid transparent; border-radius:10px; background:#f7f2ec; color:#302724; font:inherit; font-size:13px; line-height:1.3; text-align:left; cursor:pointer;}
+.wk-day:hover{border-color:#dcc9c0;}
+.wk-day.today{background:#f8e7e6;}
+.wk-day.on{border-color:var(--v2-red);}
+.wk-cls{display:block; overflow-wrap:anywhere;}
+.wk-cls small{display:block; font-size:12.5px; color:#74675f;}
+.wk-cls.presente{color:#33593f;} .wk-cls.ausente{color:#8f3f28;} .wk-cls.reprogramada{color:#74675f; text-decoration:line-through;}
+.wk-cls.reprogramada small{text-decoration:line-through;}
+.wk-note{color:#74675f;}
+.cobrar-total{font-family:'Fraunces',Georgia,serif; font-size:20px; font-weight:600; color:#8f3f28;}
+.cobrar-row{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-top:1px solid #ece3da;}
+.cobrar-row:last-child{padding-bottom:0;}
+.cobrar-row .wa-btn{flex:none;}
+.wa-btn{color:#33593f; font-size:13px;}
+button{font-family:inherit;}
+.att-btn,.icon-btn{color:#5c4e47; font-size:13px;}
+.att-btn.chosen{color:#fff;}
+.pay-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-bottom:14px;}
+.pay-grid .field{min-width:0; max-width:none;}
+.pay-grid .field:last-child{grid-column:1/-1;}
+.pay-grid select,.pay-grid input{width:100%;}
+.form-actions{display:flex; align-items:center; gap:12px; margin-top:4px;}
+.pay-row{display:grid; grid-template-columns:86px minmax(110px,1fr) minmax(0,1.3fr) auto auto; align-items:center; gap:4px 14px; padding:12px 0; border-top:1px solid #ece3da;}
+.pay-row.editing{background:#fbf0e9;}
+.pay-row .row-sub{margin:0;}
+.pay-actions{display:flex; gap:6px;}
+.pay-total{padding-top:13px; border-top:1px solid #ece3da; text-align:right;}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+.chip{min-height:38px; padding:0 14px; border:1px solid #dfd4ca; border-radius:20px; background:#fff; color:#4a3b35; font:inherit; font-size:13px; font-weight:600; cursor:pointer;}
+.chip[aria-pressed="true"]{border-color:var(--v2-red); background:var(--v2-red); color:#fff;}
+#student-search{width:100%; margin-bottom:6px;}
+.backup-dialog{width:min(440px,calc(100vw - 32px)); margin:auto; padding:24px; border:0; border-radius:16px; background:#fffdfa; color:var(--v2-ink); box-shadow:0 24px 70px rgba(49,34,29,.3);}
+.backup-dialog::backdrop{background:rgba(48,28,26,.45);}
+.backup-dialog .backup-buttons{margin:16px 0 14px;}
+.backup-mobile{display:block; margin:0 auto 24px; padding:10px;}
+button:focus-visible,a:focus-visible{outline:2px solid var(--v2-red); outline-offset:2px;}
+
+@media(max-width:1179px){
+  #rail-cobrar{padding:0 34px;}
+  body:has(.postit.open) #postit-open{display:none;}
+}
+@media(max-width:999px){
+  main{min-height:0; padding-bottom:6px;}
+}
+@media(max-width:600px){
+  .panel{padding:15px 14px;}
+  #rail-cobrar{padding:0 17px;}
+  .month-stats,.month-stats dl{width:100%;}
+  .month-stats dl{justify-content:space-between; gap:10px;}
+  .cls{grid-template-columns:52px minmax(0,1fr);}
+  .cls .att-buttons{grid-column:1/-1;}
+  .cls .att-btn{flex:1 1 0; min-height:42px; padding:9px 4px; font-size:12.5px;}
+  .wk{grid-template-columns:1fr; gap:7px;}
+  .wk-day{min-height:0; flex-flow:row wrap; gap:4px 14px; padding:12px;}
+  .wk-day b{flex:0 0 52px;}
+  .wk-cls small{display:inline; margin-right:5px;}
+  .pay-row{grid-template-columns:minmax(0,1fr) auto;}
+  .pay-row > .row-sub:first-child{order:3;}
+  .pay-row .pay-amount{order:2; justify-self:end;} .pay-row b:not(.pay-amount){order:1;}
+  .pay-row .pay-what{order:5; grid-column:1/-1;} .pay-row .pay-actions{order:4;}
+  .page-head > .btn{width:100%;}
+}
+@media(min-width:1000px){
+  body{padding:0; background:#f3efea;}
+  .book{display:grid; grid-template-columns:232px minmax(0,1fr); max-width:none; min-height:100vh; border:0; border-radius:0; overflow:visible; background:transparent; box-shadow:none;}
+  .side{position:sticky; z-index:35; top:0; display:flex; flex-direction:column; height:100vh; padding:28px 16px 20px; overflow-y:auto; background:#8f2230;}
+  .cover{min-height:0; padding:0 12px 26px; background:none; overflow:visible; position:static;}
+  .cover:after,.cover p,#help-btn{display:none;}
+  .cover h1{margin:0; font-size:25px; line-height:1.12; letter-spacing:-.03em; color:#fff;}
+  #save-indicator{position:fixed; top:auto; bottom:20px; right:20px; padding:7px 13px; border-radius:9px; background:#302724; color:#fff; font-size:13px; pointer-events:none;}
+  nav{position:static; flex-direction:column; gap:4px; padding:0; border:0; background:none; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; overflow:visible;}
+  nav button,.side-foot button{display:flex; align-items:center; gap:12px; width:100%; min-height:44px; padding:0 12px; border:0; border-radius:9px; background:none; color:#f9e3e3; font:inherit; font-size:15px; font-weight:550; text-align:left; cursor:pointer;}
+  nav button:hover,.side-foot button:hover{background:rgba(255,255,255,.1); color:#fff;}
+  nav button.active{background:#fffdfa; color:#8f2230; font-weight:650;}
+  .side button:focus-visible{outline-color:#fff;}
+  .ic{display:block;}
+  .side-foot{display:flex; flex-direction:column; gap:4px; margin-top:auto; padding-top:20px;}
+  .stage{width:100%; max-width:1440px; padding:32px 34px 60px;}
+  main{padding:0; min-height:0;}
+  #rail-cobrar{padding:0;}
+  h2.section-title{font-size:28px;}
+  .backup-mobile{display:none;}
+  .month-stats .month-nav{justify-content:flex-end;}
+  .calc-box{background:#fffdfa; border:1px solid #e6dcd2;}
+}
+@media(min-width:1180px){
+  .stage{display:grid; grid-template-columns:minmax(0,1fr) clamp(280px,23vw,350px); gap:28px; align-items:start;}
+  .rail{position:sticky; top:32px; display:grid; gap:22px;}
 }
 </style>
 </head>
 <body>
 
 <div class="book">
+  <div class="side">
   <div class="cover">
     <span id="save-indicator">Guardado ✓</span>
     <button type="button" id="help-btn" aria-label="Ver guía de uso">?</button>
@@ -1088,17 +1213,22 @@ nav button{font-size:13px;}
   </div>
 
   <nav>
-    <button class="tab-btn active" data-tab="resumen">Resumen</button>
-    <button class="tab-btn" data-tab="alumnos">Alumnos</button>
-    <button class="tab-btn" data-tab="pagos">Pagos</button>
-    <button class="tab-btn" data-tab="asistencia">Asistencia</button>
-    <button class="tab-btn" data-tab="seguimiento">Seguimiento</button>
+    <button class="tab-btn active" data-tab="resumen"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg>Hoy</button>
+    <button class="tab-btn" data-tab="alumnos"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg>Alumnos</button>
+    <button class="tab-btn" data-tab="pagos"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /> </svg>Pagos</button>
+    <button class="tab-btn" data-tab="asistencia"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /> </svg>Asistencia</button>
+    <button class="tab-btn" data-tab="seguimiento"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg>Seguimiento</button>
   </nav>
+  <div class="side-foot">
+    <button type="button" class="backup-open"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 18h.01" /> <path d="M12 2v8" /> <path d="m15 7-3 3-3-3" /> <path d="M6 18h.01" /> <rect x="2" y="14" width="20" height="8" rx="2" /> </svg>Copia de seguridad</button>
+    <button type="button" class="help-open"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /> </svg>Guía de uso</button>
+  </div>
+  </div>
 
-  <main id="main"></main>
-</div>
-
-<aside class="postit" id="postit" aria-labelledby="postit-title">
+  <div class="stage">
+    <main id="main"></main>
+    <div class="rail">
+      <aside class="postit" id="postit" aria-labelledby="postit-title">
   <div class="postit-head">
     <h2 id="postit-title">Para tener en cuenta</h2>
     <button type="button" id="postit-close" aria-label="Cerrar anotaciones">×</button>
@@ -1106,6 +1236,12 @@ nav button{font-size:13px;}
   <textarea id="postit-text" aria-labelledby="postit-title" disabled placeholder="Ej: Sofi se va de vacaciones del 4 al 18 de enero"></textarea>
   <div class="postit-status" id="postit-status" role="status"></div>
 </aside>
+      <div id="rail-cobrar"></div>
+    </div>
+    <button type="button" class="btn link backup-open backup-mobile">Copia de seguridad</button>
+  </div>
+</div>
+
 <button type="button" id="postit-open" aria-controls="postit">Anotaciones</button>
 
 <div class="undo-toast" id="undo-toast" role="status" aria-live="polite">
@@ -1129,19 +1265,20 @@ nav button{font-size:13px;}
   </div>
 </div>
 
-<details class="backup-footer">
-  <summary>Copia de seguridad</summary>
+<dialog class="backup-dialog" id="backup-dialog" aria-labelledby="backup-title">
+  <h3 class="calc-title" id="backup-title">Copia de seguridad</h3>
   <p class="row-sub">Los datos se guardan en la nube y se sincronizan entre dispositivos. Igual conviene bajar un backup de tanto en tanto, por las dudas.</p>
   <div class="backup-buttons">
-    <button type="button" class="btn secondary small" id="export-btn">Descargar backup (.json)</button>
+    <button type="button" class="btn small" id="export-btn">Descargar backup</button>
     <button type="button" class="btn secondary small" id="import-btn">Restaurar backup</button>
     <input type="file" id="import-file" accept="application/json" style="display:none;">
   </div>
-</details>
+  <form method="dialog"><button class="btn link">Cerrar</button></form>
+</dialog>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, setDoc, writeBatch, arrayUnion, arrayRemove, onSnapshot } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyD5aq_aSrT3wB2etn0O9CKUQz1wpVGXxFc",
@@ -1167,6 +1304,12 @@ let editingStudentId = null;
 let selectedPagoStudent = null;
 let selectedAsisStudent = null;
 let selectedSeguimientoStudent = null;
+let selectedDay = null;        // día abierto en Hoy (null = hoy)
+let movingClass = null;        // 'alumno|fecha' de la clase que se está reprogramando
+let editingPaymentId = null;
+let pagoFilter = '';           // '' = todos los alumnos
+let pagoMonth = null;          // mes de la lista de pagos (null = actual)
+let showStudentForm = false;
 let viewMonth = null;          // null = mes actual
 let viewingStudentId = null;   // ficha abierta en Alumnos
 let reportMonth = null;
@@ -1192,42 +1335,86 @@ document.getElementById('main').addEventListener('focusout', ()=>{
   }, 150);
 });
 
+const LISTS = ['students','payments','attendance','topics','grades','offDays'];
+let base = {};                 // último estado conocido de la nube, para guardar solo lo que cambió
+
+// Texto estable de un dato, sin importar el orden de los campos
+function canon(v){
+  if(Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+  if(v && typeof v === 'object') return '{' + Object.keys(v).sort().map(k=>k+':'+canon(v[k])).join(',') + '}';
+  return JSON.stringify(v) ?? 'null';
+}
+const keyOf = x => x.id || canon(x);
+// Si dos dispositivos corrigieron lo mismo sin señal, queda la última versión
+function uniqueById(list){ return [...new Map((list||[]).map(x=>[keyOf(x), x])).values()]; }
+function copyLists(src){ return JSON.parse(JSON.stringify(Object.fromEntries(LISTS.map(k=>[k, src[k]||[]])))); }
+
 function subscribeToData(){
-  onSnapshot(docRef, snap=>{
+  onSnapshot(docRef, {includeMetadataChanges:true}, snap=>{
     // Eco de un guardado propio: la pantalla ya está actualizada
     if(dataLoaded && snap.metadata.hasPendingWrites) return;
+    // Sin señal y sin copia local no sabemos qué hay cargado: no se deja editar para no pisar nada
+    if(!snap.exists() && snap.metadata.fromCache){
+      if(!dataLoaded) document.getElementById('main').innerHTML = '<div class="empty">Sin conexión. Los datos aparecen cuando vuelva internet.</div>';
+      return;
+    }
+    let changed = !dataLoaded;
     if(snap.exists()){
       const parsed = snap.data();
-      state.students = parsed.students || [];
-      state.payments = parsed.payments || [];
-      state.attendance = parsed.attendance || [];
-      state.topics = parsed.topics || [];
-      state.grades = parsed.grades || [];
-      state.offDays = parsed.offDays || [];
+      base = copyLists(parsed);
+      LISTS.forEach(k=>{
+        const list = uniqueById(parsed[k]);
+        if(canon(list.map(canon).sort()) !== canon(state[k].map(canon).sort())){ state[k] = list; changed = true; }
+      });
       // Si falta el campo (lo guardó una versión vieja de la app) no se pisa lo anotado
       if(typeof parsed.notes === 'string' && !notesDirty) state.notes = parsed.notes;
     }
-    // Sin señal y sin copia local no sabemos qué hay anotado: no se deja escribir todavía
-    showNotes(snap.exists() || !snap.metadata.fromCache);
+    showNotes(true);
     const first = !dataLoaded;
     dataLoaded = true;
+    if(!changed) return;
     if(!first && isTyping()){ pendingRender = true; return; }
     render();
     if(first) maybeShowTutorial();
   }, err=>{
     console.error('Error de sincronización', err);
-    flashSaved(false);
+    flashSaved('No se pudo sincronizar');
   });
 }
 
+// Manda solo lo agregado, corregido o borrado: así dos dispositivos no se pisan entre sí
 async function saveData(){
+  const remove = {}, add = {};
+  LISTS.forEach(k=>{
+    const now = new Map(state[k].map(x=>[keyOf(x), canon(x)]));
+    const before = new Set((base[k]||[]).map(canon));
+    const gone = (base[k]||[]).filter(x=>now.get(keyOf(x)) !== canon(x));
+    const fresh = state[k].filter(x=>!before.has(canon(x)));
+    if(gone.length) remove[k] = arrayRemove(...gone);
+    if(fresh.length) add[k] = arrayUnion(...JSON.parse(JSON.stringify(fresh)));
+  });
+  if(!Object.keys(remove).length && !Object.keys(add).length) return;
+  base = copyLists(state);
+  const batch = writeBatch(db);
+  if(Object.keys(remove).length) batch.set(docRef, remove, {merge:true});
+  if(Object.keys(add).length) batch.set(docRef, add, {merge:true});
+  await trackSave(batch.commit());
+}
+// Reemplaza todo (solo para restaurar un backup)
+async function replaceAll(){
+  base = copyLists(state);
+  await trackSave(setDoc(docRef, JSON.parse(JSON.stringify(state))));
+}
+async function trackSave(promise){
+  const slow = setTimeout(()=>flashSaved('Sin señal: se sube cuando vuelva'), 5000);
   try{
-    await setDoc(docRef, state);
-    flashSaved(true);
+    await promise;
+    flashSaved('Guardado ✓');
   }catch(e){
     console.error('No se pudo guardar en la nube', e);
-    flashSaved(false);
+    flashSaved('No se pudo guardar');
   }
+  clearTimeout(slow);
 }
 
 /* ---------- POST-IT ---------- */
@@ -1283,10 +1470,10 @@ function closePostit(){
 document.getElementById('postit-close').addEventListener('click', closePostit);
 postit.addEventListener('keydown', e=>{ if(e.key==='Escape') closePostit(); });
 
-function flashSaved(ok){
+function flashSaved(text){
   const el = document.getElementById('save-indicator');
   if(!el) return;
-  el.textContent = ok===false ? 'Sin conexión ⚠' : 'Guardado ✓';
+  el.textContent = text;
   el.classList.add('show');
   clearTimeout(window._saveTimeout);
   window._saveTimeout = setTimeout(()=>el.classList.remove('show'), 1600);
@@ -1391,16 +1578,117 @@ function waLink(s){
     ].join('\n');
     return `<a class="wa-btn" href="https://wa.me/${phone}?text=${encodeURIComponent(msgClase)}" target="_blank" rel="noopener">Recordar por WhatsApp</a>`;
   }
-  const msg = [
+  const due = owedMonths(s);
+  const vencido = due.length && (due[0].month < todayISO().slice(0,7) || new Date().getDate() > 10);
+  const msg = (vencido ? [
+    'Hola! Como estás?',
+    'Te molesto con este recordatorio.',
+    `📌Quedó pendiente el pago de ${joinY(due.map(d=>monthName(d.month)))} (${currency(due.reduce((t,d)=>t+d.falta,0))}) 😊`,
+    'Si se te complica, escribime y vemos cómo acomodarlo.',
+    'Gracias!'
+  ] : [
     'Hola! Como estás?',
     'Te molesto con este recordatorio.',
     '📌Recordá que el pago mensual es del 1 al 10 de cada mes 😊',
     'Si se te complica esa fecha, escribime y vemos cómo acomodarlo.',
     'Gracias!'
-  ].join('\n');
+  ]).join('\n');
   return `<a class="wa-btn" href="https://wa.me/${phone}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Recordar por WhatsApp</a>`;
 }
-function activeStudents(){ return state.students.filter(s=>!s.archived); }
+/* ---------- COBRO MENSUAL ---------- */
+// Desde este mes se acumulan las deudas. Los anteriores no se revisan.
+const DEBT_FROM = '2026-12';
+function monthName(key){
+  const [y,m] = key.split('-').map(Number);
+  const n = new Date(y, m-1, 1).toLocaleDateString('es-AR', {month:'long'});
+  return y === new Date().getFullYear() ? n : `${n} de ${y}`;
+}
+function joinY(list){ return list.length < 2 ? (list[0]||'') : list.slice(0,-1).join(', ') + ' y ' + list.at(-1); }
+// Mes que cubre un pago. Los viejos no lo tienen: vale el de la fecha.
+function payMonth(p){ return p.month || p.date.slice(0,7); }
+function paidFor(s, month){
+  return state.payments.filter(p=>p.studentId===s.id && payMonth(p)===month).reduce((t,p)=>t+Number(p.amount||0), 0);
+}
+// Precio que correspondía en un mes (los aumentos no cambian los meses anteriores)
+function priceFor(s, month){
+  const old = [...(s.priceHist||[])].sort((a,b)=>a.until.localeCompare(b.until)).find(h=>h.until >= month);
+  return Number(old ? old.price : s.price || 0);
+}
+function setPrice(s, value){
+  const before = Number(s.price||0), next = Number(value||0);
+  if(before === next) return;
+  if(before > 0 && !isPorClase(s)){
+    // El precio nuevo corre desde este mes, o desde el siguiente al último que ya pagó, aunque sea en parte
+    let until = shiftMonth(todayISO().slice(0,7), -1);
+    state.payments.filter(p=>p.studentId===s.id).map(payMonth).forEach(m=>{
+      if(m > until && paidFor(s, m) > 0) until = m;
+    });
+    s.priceHist = [...(s.priceHist||[]).filter(h=>h.until < until), {until, price: before}];
+  }
+  s.price = next;
+}
+function chargesMonth(s, month){
+  if((s.noCharge||[]).includes(month)) return false;
+  if(!s.startDate) return true;
+  const start = s.startDate.slice(0,7);
+  // Si empezó después del 10, ese mes no se cobra
+  return start < month || (start === month && Number(s.startDate.slice(8,10)) <= 10);
+}
+// Meses mensuales sin pagar o con pago parcial, del más viejo al actual
+function owedMonths(s){
+  if(!s || isPorClase(s)) return [];
+  const out = [], current = todayISO().slice(0,7);
+  for(let m = DEBT_FROM; m <= current; m = shiftMonth(m, 1)){
+    if(!chargesMonth(s, m)) continue;
+    const pagado = paidFor(s, m), falta = priceFor(s, m) - pagado;
+    if(falta > 0) out.push({month:m, falta, pagado});
+  }
+  return out;
+}
+function owedTotal(s){
+  return isPorClase(s) ? Math.max(0, claseBalance(s).saldo) : owedMonths(s).reduce((t,d)=>t+d.falta, 0);
+}
+/* ---------- CLASES DE UN DÍA ---------- */
+function isoToDate(iso){ const [y,m,d] = iso.split('-').map(Number); return new Date(y, m-1, d); }
+function addDays(iso, n){ const d = isoToDate(iso); d.setDate(d.getDate()+n); return localISO(d); }
+function dayNameOf(iso){ return DAYS[(isoToDate(iso).getDay()+6)%7]; }
+function mondayOf(iso){ return addDays(iso, -((isoToDate(iso).getDay()+6)%7)); }
+function longDate(iso){ return capFirst(isoToDate(iso).toLocaleDateString('es-AR', {weekday:'long', day:'numeric', month:'long'}).replace(',', '')); }
+function shortDate(iso){ return `${dayNameOf(iso).toLowerCase()} ${Number(iso.slice(8))}/${Number(iso.slice(5,7))}`; }
+function movedText(a){ return a.newDate ? `Pasa al ${shortDate(a.newDate)}${a.newTime ? ' a las '+showTime(a.newTime) : ''}` : 'Sin fecha nueva todavía'; }
+function hasRegularClass(s, iso){
+  return !offDayFor(iso) && studentDays(s).includes(dayNameOf(iso)) && !(s.startDate && s.startDate > iso);
+}
+function classesOn(iso){
+  return activeStudents().map(s=>{
+    const rec = state.attendance.find(a=>a.studentId===s.id && a.date===iso);
+    const from = state.attendance.find(a=>a.studentId===s.id && a.status==='reprogramada' && a.newDate===iso);
+    const regular = hasRegularClass(s, iso);
+    if(!regular && !from && !rec) return null;
+    return {s, rec, from, time: (from && from.newTime) || timeFor(s, dayNameOf(iso))};
+  }).filter(Boolean).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+}
+// Una sola asistencia por alumno y por día
+function setAttendance(studentId, date, status, extra = {}){
+  let rec = state.attendance.find(a=>a.studentId===studentId && a.date===date);
+  if(!rec){ rec = {id: uid(), studentId, date, note: ''}; state.attendance.push(rec); }
+  const was = rec.status;
+  rec.status = status;
+  delete rec.newDate; delete rec.newTime;
+  Object.assign(rec, extra);
+  if(was !== status || rec.price === undefined) priceAttendance(rec);
+  return rec;
+}
+function moveProblem(studentId, date, newDate){
+  if(!newDate) return '';
+  const s = state.students.find(x=>x.id===studentId);
+  if(newDate === date) return 'Elegí una fecha distinta a la de la clase original';
+  if(hasRegularClass(s, newDate) || state.attendance.some(a=>a.studentId===studentId && (a.date===newDate || (a.newDate===newDate && a.date!==date))))
+    return `${s.name} ya tiene una clase el ${shortDate(newDate)}. Elegí otro día.`;
+  return '';
+}
+function byName(a,b){ return (a.name||'').localeCompare(b.name||'', 'es'); }
+function activeStudents(){ return state.students.filter(s=>!s.archived).sort(byName); }
 // Devuelve un alumno activo válido para los selectores
 function pickStudent(id){
   const act = activeStudents();
@@ -1421,6 +1709,7 @@ function formatDate(iso){
   const [y,m,d] = iso.split('-');
   return `${d}/${m}/${y}`;
 }
+function escapeAttr(str){ return escapeHtml(str).replace(/"/g, '&quot;'); }
 function escapeHtml(str){
   const d = document.createElement('div');
   d.textContent = str || '';
@@ -1437,19 +1726,17 @@ function paymentStatus(studentId){
     if(b.saldo > 0) return {status:'debe', label:`Debe ${currency(b.saldo)}`};
     return {status:'aldia', label:'Al día'};
   }
-  // Mensuales: se mira solo lo pagado en el mes actual (vence el 10 de cada mes)
   if(stu && stu.startDate && stu.startDate > todayISO()) return {status:'aldia', label:`Empieza el ${formatDate(stu.startDate)}`};
-  if(exemptThisMonth(stu)) return {status:'aldia', label:'Empezó este mes'};
-  const monthKey = todayISO().slice(0,7);
-  const mes = new Date().toLocaleDateString('es-AR', {month:'long'});
-  const price = Number(stu && stu.price || 0);
-  const pagado = state.payments
-    .filter(p=>p.studentId===studentId && p.date.slice(0,7)===monthKey)
-    .reduce((t,p)=>t+Number(p.amount||0), 0);
-  if(price > 0 ? pagado >= price : pagado > 0) return {status:'aldia', label:`Pagó ${mes}`};
-  if(pagado > 0) return {status:'debe', label:`Pagó una parte · falta ${currency(price - pagado)}`};
-  if(new Date().getDate() <= 10) return {status:'pendiente', label:`Pendiente · vence el 10`};
-  return {status:'debe', label:`Debe ${mes}`};
+  const current = todayISO().slice(0,7);
+  const due = owedMonths(stu);
+  const old = due.filter(d=>d.month < current);
+  if(old.length) return {status:'debe', label:`Debe ${joinY(due.map(d=>monthName(d.month)))}`};
+  if((stu.noCharge||[]).includes(current)) return {status:'aldia', label:`Sin cobro en ${monthName(current)}`};
+  if(!chargesMonth(stu, current)) return {status:'aldia', label:'Empezó este mes'};
+  if(due.length && due[0].pagado > 0) return {status:'debe', label:`Pagó una parte · falta ${currency(due[0].falta)}`};
+  if(!due.length && (priceFor(stu, current) > 0 || paidFor(stu, current) > 0)) return {status:'aldia', label:`Pagó ${monthName(current)}`};
+  if(new Date().getDate() <= 10) return {status:'pendiente', label:'Pendiente · vence el 10'};
+  return {status:'debe', label:`Debe ${monthName(current)}`};
 }
 // Antigüedad del alumno: "hace 1 año y 7 meses"
 function tenureText(start){
@@ -1476,13 +1763,6 @@ function tenureMonths(start){
   const [y2,m2,d2] = todayISO().split('-').map(Number);
   return Math.max(0, (y2-y1)*12 + (m2-m1) - (d2 < d1 ? 1 : 0));
 }
-// No se le cobra el mes actual si todavía no empezó o si empezó este mes después del 10
-function exemptThisMonth(st){
-  if(!st || !st.startDate) return false;
-  const today = todayISO();
-  if(st.startDate > today) return true;
-  return st.startDate.slice(0,7) === today.slice(0,7) && Number(st.startDate.slice(8,10)) > 10;
-}
 const PAY_BADGE = {aldia:'sage', pendiente:'gold', debe:'clay'};
 
 function switchTab(tab){
@@ -1491,6 +1771,11 @@ function switchTab(tab){
   editingStudentId = null;
   editingTopicId = null;
   editingGradeId = null;
+  editingPaymentId = null;
+  movingClass = null;
+  selectedDay = null;
+  showStudentForm = false;
+  window.scrollTo(0, 0);
   document.querySelectorAll('.tab-btn').forEach(b=>{
     b.classList.toggle('active', b.dataset.tab === tab);
   });
@@ -1511,109 +1796,114 @@ function render(){
   if(activeTab==='pagos') main.innerHTML = renderPagos();
   if(activeTab==='asistencia') main.innerHTML = renderAsistencia();
   if(activeTab==='seguimiento') main.innerHTML = renderSeguimiento();
+  document.getElementById('rail-cobrar').innerHTML = ['resumen','pagos'].includes(activeTab) ? renderCobrar() : '';
   attachHandlers();
 }
 
 /* ---------- RESUMEN ---------- */
+function renderCobrar(){
+  const list = activeStudents().map(s=>({s, st:paymentStatus(s.id), total:owedTotal(s)}))
+    .filter(x=>x.st.status!=='aldia')
+    .sort((a,b)=>(a.st.status==='debe' ? 0 : 1) - (b.st.status==='debe' ? 0 : 1));
+  const total = list.reduce((t,x)=>t+x.total, 0);
+  return `
+    <section class="panel cobrar">
+      <div class="panel-head"><h3 class="calc-title">Falta cobrar</h3>${total ? `<span class="cobrar-total">${currency(total)}</span>` : ''}</div>
+      ${list.map(x=>`
+        <div class="cobrar-row">
+          <div>
+            <button type="button" class="name-link row-name" data-pay-student="${x.s.id}" aria-label="Registrar pago de ${escapeHtml(x.s.name)}">${escapeHtml(x.s.name)}</button>
+            <div class="row-sub">${x.st.label}${x.total && !isPorClase(x.s) && !x.st.label.includes('$') ? ' · '+currency(x.total) : ''}</div>
+          </div>
+          ${waLink(x.s).replace('Recordar por WhatsApp','Recordar')}
+        </div>`).join('') || '<p class="row-sub">Nadie debe por ahora</p>'}
+    </section>`;
+}
+
+function renderClass(c, iso){
+  const key = `${c.s.id}|${iso}`;
+  const status = c.rec && c.rec.status;
+  const topic = state.topics.filter(t=>t.studentId===c.s.id && t.date <= iso).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  const btn = st => `<button type="button" class="att-btn ${st} ${status===st ? 'chosen':''}" aria-pressed="${status===st}" data-quick-att="${c.s.id}" data-date="${iso}" data-status="${st}">${st==='reprogramada' ? (status===st ? 'Reprogramada' : 'Reprogramar') : STATUS_LABEL[st]}</button>`;
+  const sub = status==='reprogramada' ? movedText(c.rec)
+    : [c.from ? `Viene del ${shortDate(c.from.date)}` : '', topic ? `Último tema: ${topic.topic}` : ''].filter(Boolean).join(' · ');
+  return `
+    <div class="cls">
+      <div class="cls-time">${escapeHtml(showTime(c.time) || '—')}</div>
+      <div class="cls-main">
+        <button type="button" class="name-link row-name" data-open-student="${c.s.id}">${escapeHtml(c.s.name)}</button>
+        ${sub ? `<div class="row-sub">${escapeHtml(sub)}</div>` : ''}
+      </div>
+      <div class="att-buttons">${iso <= todayISO() ? btn('presente') : ''}${btn('ausente')}${btn('reprogramada')}</div>
+      ${movingClass===key ? `
+      <form class="move-form" data-move-form="${key}">
+        <div class="field"><label for="move-date">Nueva fecha</label><input type="date" id="move-date" name="newDate" value="${(c.rec && c.rec.newDate) || ''}"></div>
+        <div class="field"><label for="move-time">Horario</label><input type="time" id="move-time" name="newTime" value="${(c.rec && c.rec.newTime) || c.time || ''}"></div>
+        <button type="submit" class="btn small">Guardar</button>
+        <button type="button" class="btn link" id="move-cancel">Cancelar</button>
+        <p class="row-sub">Si todavía no arreglaron el día, dejá la fecha vacía.</p>
+      </form>` : ''}
+    </div>`;
+}
+
 function renderResumen(){
-  const currentMonth = todayISO().slice(0,7);
+  const today = todayISO();
+  const day = selectedDay || today;
+  const currentMonth = today.slice(0,7);
   const monthKey = viewMonth || currentMonth;
   const isCurrent = monthKey === currentMonth;
+  const inMonth = x => x.date.slice(0,7) === monthKey;
+  const cobrado = state.payments.filter(inMonth).reduce((t,p)=>t+Number(p.amount||0), 0);
+  const count = st => state.attendance.filter(a=>inMonth(a) && a.status===st).length;
 
-  const cobradoMes = state.payments.filter(p=>p.date.slice(0,7)===monthKey)
-    .reduce((s,p)=>s+Number(p.amount||0),0);
-  const clasesMes = state.attendance.filter(a=>a.date.slice(0,7)===monthKey && a.status==='presente').length;
-  const ausenciasMes = state.attendance.filter(a=>a.date.slice(0,7)===monthKey && a.status==='ausente').length;
+  const list = classesOn(day);
+  const off = offDayFor(day);
+  const next = nextOffDay(today);
+  const pending = list.filter(c=>!(c.rec && c.rec.status==='reprogramada')).length;
+  const monday = mondayOf(day);
+  const week = [0,1,2,3,4,5,6].map(i=>addDays(monday, i)).filter((d,i)=>i<6 || d===day || classesOn(d).length);
 
-  let hoyBlock = '';
-  let pendientesBlock = '';
-
-  // Lo que falta cobrar este mes: mensuales sin pagar (o con pago parcial) + saldo de clases sueltas
-  const aCobrar = isCurrent ? activeStudents().reduce((sum, st)=>{
-    if(isPorClase(st)) return sum + Math.max(0, claseBalance(st).saldo);
-    if(exemptThisMonth(st)) return sum;
-    const pagadoMes = state.payments
-      .filter(p=>p.studentId===st.id && p.date.slice(0,7)===monthKey)
-      .reduce((t,p)=>t+Number(p.amount||0), 0);
-    return sum + Math.max(0, Number(st.price||0) - pagadoMes);
-  }, 0) : 0;
-
-  if(isCurrent){
-    const today = todayISO();
-    const dayName = todayDayName();
-    const off = offDayFor(today);
-    const next = nextOffDay(today);
-    const hoy = activeStudents()
-      .filter(s=>studentDays(s).includes(dayName) && !(s.startDate && s.startDate > today))
-      .sort((a,b)=>timeFor(a,dayName).localeCompare(timeFor(b,dayName)));
-
-    const hoyRows = hoy.map(s=>{
-      const rec = state.attendance.find(a=>a.studentId===s.id && a.date===today);
-      const btn = st => `<button type="button" class="att-btn ${st} ${rec && rec.status===st ? 'chosen':''}" data-quick-att="${s.id}" data-status="${st}">${STATUS_LABEL[st]}</button>`;
-      return `
-        <div class="row today-row" style="flex-direction:column; align-items:stretch;">
-          <div class="row-top">
-            <div class="row-name">${escapeHtml(s.name)}</div>
-            <span class="row-sub" style="margin:0;">${escapeHtml(showTime(timeFor(s, dayName)) || 'sin horario')}</span>
-          </div>
-          <div class="att-buttons">${btn('presente')}${btn('ausente')}${btn('reprogramada')}</div>
-        </div>`;
-    }).join('');
-
-    hoyBlock = `
-      <div class="section-block">
-        <h3 class="calc-title">Hoy, <span class="today-day">${dayName.toLowerCase()}</span></h3>
-        <div class="ledger">
-          ${off
-            ? `<div class="empty">Hoy no hay clases: ${escapeHtml(off.label || 'día libre')} 🌴</div>`
-            : (hoyRows || '<div class="empty">Hoy no hay clases agendadas</div>')}
-        </div>
-        ${next ? `<div class="next-off">Próximo descanso: ${escapeHtml(next.label || 'día libre')} (${offRangeText(next)})</div>` : ''}
-      </div>`;
-
-    const deben = activeStudents().map(s=>({s, st:paymentStatus(s.id)}))
-      .filter(x=>x.st.status!=='aldia')
-      .sort((a,b)=>(a.st.status==='debe' ? 0 : 1) - (b.st.status==='debe' ? 0 : 1));
-    const debenRows = deben.map(x=>`
-      <div class="row">
-        <div class="row-main">
-          <div class="row-name">${escapeHtml(x.s.name)}</div>
-          <div class="row-sub">${x.st.label}</div>
-        </div>
-        <div class="row-actions">
-          ${waLink(x.s)}
-          <span class="badge ${PAY_BADGE[x.st.status]}">${x.st.status==='debe' ? 'Debe' : 'Pendiente'}</span>
-        </div>
-      </div>
-    `).join('');
-
-    pendientesBlock = `
-      <div class="section-block">
-        <h3 class="calc-title">Pagos pendientes</h3>
-        <div class="ledger">
-          ${debenRows || '<div class="empty">Nadie debe por ahora</div>'}
-        </div>
-      </div>`;
-  }
+  const weekCols = week.map(d=>{
+    const o = offDayFor(d), cs = classesOn(d);
+    return `
+      <button type="button" class="wk-day ${d===day ? 'on':''} ${d===today ? 'today':''}" data-day="${d}" aria-pressed="${d===day}">
+        <b>${dayNameOf(d).slice(0,3)} ${Number(d.slice(8))}</b>
+        ${o ? `<span class="wk-note">${escapeHtml(o.label || 'Día libre')}</span>` : ''}
+        ${cs.map(c=>`<span class="wk-cls ${c.rec ? c.rec.status : ''}"><small>${escapeHtml(showTime(c.time) || '—')}</small>${escapeHtml(c.s.name)}${c.rec ? `<i class="vh">, ${STATUS_LABEL[c.rec.status]}</i>` : ''}</span>`).join('')}
+        ${!o && !cs.length ? '<span class="wk-note">Sin clases</span>' : ''}
+      </button>`;
+  }).join('');
 
   return `
-    <div class="month-nav">
-      <button type="button" id="month-prev" aria-label="Mes anterior">‹</button>
-      <h2 class="section-title">${capFirst(monthLabel(monthKey))}</h2>
-      <button type="button" id="month-next" aria-label="Mes siguiente" ${isCurrent ? 'disabled':''}>›</button>
+    <div class="page-head">
+      <div>
+        <h2 class="section-title">${longDate(day)}</h2>
+        <p class="row-sub">${pending ? `${pending} ${pending===1 ? 'clase' : 'clases'}${day===today ? ' hoy' : ''}` : 'Sin clases'}${next && day===today ? ` · Próximo descanso: ${escapeHtml(next.label || 'día libre')} (${offRangeText(next)})` : ''}</p>
+      </div>
+      <div class="month-stats">
+        <div class="month-nav">
+          <button type="button" id="month-prev" aria-label="Mes anterior">‹</button>
+          <span>${capFirst(monthLabel(monthKey))}</span>
+          <button type="button" id="month-next" aria-label="Mes siguiente" ${isCurrent ? 'disabled':''}>›</button>
+        </div>
+        <dl>
+          <div><dd>${currency(cobrado)}</dd><dt>cobrado</dt></div>
+          <div><dd>${count('presente')}</dd><dt>clases dadas</dt></div>
+          <div><dd>${count('ausente')}</dd><dt>ausencias</dt></div>
+        </dl>
+      </div>
     </div>
-    <div class="summary ${isCurrent ? 'four' : ''}">
-      <div class="card"><div class="num">${currency(cobradoMes)}</div><div class="lbl">Cobrado ${isCurrent ? 'este mes' : 'en el mes'}</div></div>
-      ${isCurrent ? `<div class="card ${aCobrar > 0 ? 'pending' : ''}"><div class="num">${currency(aCobrar)}</div><div class="lbl">A cobrar</div></div>` : ''}
-      <div class="card"><div class="num">${clasesMes}</div><div class="lbl">Clases dadas</div></div>
-      <div class="card"><div class="num">${ausenciasMes}</div><div class="lbl">Ausencias</div></div>
-    </div>
-    ${isCurrent ? '' : '<button type="button" class="btn link" id="month-today">Volver al mes actual</button>'}
-
-    ${hoyBlock}
-    ${pendientesBlock}
-
-  `;
+    <section class="panel">
+      <div class="panel-head"><h3 class="calc-title">${day===today ? 'Clases de hoy' : 'Clases del '+shortDate(day)}</h3>
+      ${day!==today ? '<button type="button" class="btn link" data-day="hoy">Volver a hoy</button>' : ''}</div>
+      ${off ? `<p class="row-sub">Día sin clases: ${escapeHtml(off.label || 'día libre')} 🌴</p>` : ''}
+      ${list.map(c=>renderClass(c, day)).join('') || (off ? '' : '<div class="empty">No hay clases agendadas</div>')}
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h3 class="calc-title">Semana del ${Number(monday.slice(8))}/${Number(monday.slice(5,7))}</h3>
+        <div class="wk-nav"><button type="button" data-day="${addDays(day,-7)}" aria-label="Semana anterior">‹</button><button type="button" data-day="${addDays(day,7)}" aria-label="Semana siguiente">›</button></div></div>
+      <div class="wk" style="--n:${week.length}">${weekCols}</div>
+    </section>`;
 }
 
 /* ---------- FICHA DE ALUMNO ---------- */
@@ -1647,6 +1937,7 @@ function renderFicha(s){
       ${s.objectives ? `<div class="row-note">Objetivo: ${escapeHtml(s.objectives)}</div>` : ''}
     </div>
     <div class="ficha-actions">
+      ${s.archived ? '' : `<button type="button" class="btn small" data-pay-student="${s.id}">Registrar pago</button>`}
       <button type="button" class="btn secondary small" data-edit-student="${s.id}">Editar datos</button>
       ${s.archived
         ? `<button type="button" class="btn secondary small" data-unarchive-student="${s.id}">Reactivar</button>`
@@ -1658,43 +1949,51 @@ function renderFicha(s){
       <div class="card"><div class="num">${ausentes}</div><div class="lbl">Ausencias</div></div>
     </div>
 
-    <div class="section-block">
+    ${s.archived || isPorClase(s) ? '' : `
+    <section class="panel">
+      <h3 class="calc-title">Meses sin cobro</h3>
+      <p class="row-sub">Tocá un mes si no corresponde cobrarlo, por ejemplo por vacaciones.</p>
+      <div class="chips">${[...new Set([...owedMonths(s).map(d=>d.month), ...(s.noCharge||[]), ...[0,1,2].map(n=>shiftMonth(todayISO().slice(0,7), n))])].filter(m=>m>=DEBT_FROM).sort()
+        .map(m=>`<button type="button" class="chip" data-no-charge="${m}" data-student="${s.id}" aria-pressed="${(s.noCharge||[]).includes(m)}">${capFirst(monthLabel(m))}</button>`).join('')}</div>
+    </section>`}
+
+    <section class="panel">
       <h3 class="calc-title">Pagos</h3>
       <div class="ledger">${list(pays, p=>`
         <div class="row"><div class="row-main">
           <div class="row-name">${currency(p.amount)}</div>
-          <div class="row-sub">${formatDate(p.date)}${p.note ? ' · '+escapeHtml(p.note) : ''}</div>
+          <div class="row-sub">${formatDate(p.date)}${p.month ? ' · '+capFirst(monthLabel(p.month)) : ''}${p.note ? ' · '+escapeHtml(p.note) : ''}</div>
         </div></div>`, 'Sin pagos registrados')}</div>
-    </div>
+    </section>
 
-    <div class="section-block">
+    <section class="panel">
       <h3 class="calc-title">Asistencia</h3>
       <div class="ledger">${list(att, a=>`
         <div class="row"><div class="row-main">
           <div class="row-name">${formatDate(a.date)}</div>
-          ${a.note ? `<div class="row-note">${escapeHtml(a.note)}</div>` : ''}
+          ${a.status==='reprogramada' && a.newDate ? `<div class="row-sub">${movedText(a)}</div>` : ''}${a.note ? `<div class="row-note">${escapeHtml(a.note)}</div>` : ''}
         </div><span class="badge ${STATUS_CLASS[a.status]}">${STATUS_LABEL[a.status]}</span></div>`, 'Sin registros de asistencia')}</div>
-    </div>
+    </section>
 
-    <div class="section-block">
+    <section class="panel">
       <h3 class="calc-title">Temas dados</h3>
       <div class="ledger">${list(topics, t=>`
         <div class="row"><div class="row-main">
           <div class="row-name">${formatDate(t.date)}</div>
           <div class="row-sub">${escapeHtml(t.topic)}</div>
         </div></div>`, 'Sin temas cargados')}</div>
-    </div>
+    </section>
 
-    <div class="section-block">
+    <section class="panel">
       <h3 class="calc-title">Notas de evaluaciones</h3>
       <div class="ledger">${list(grades, g=>`
         <div class="row"><div class="row-main">
           <div class="row-name">${escapeHtml(g.grade)}</div>
           <div class="row-sub">${formatDate(g.date)}${g.comment ? ' · '+escapeHtml(g.comment) : ''}</div>
         </div></div>`, 'Sin notas cargadas')}</div>
-    </div>
+    </section>
 
-    <div class="section-block">
+    <section class="panel">
       <h3 class="calc-title">Informe mensual</h3>
       <div class="form-row">
         <div class="field">
@@ -1709,7 +2008,7 @@ function renderFicha(s){
         <button type="button" class="btn secondary small" id="report-copy">Copiar texto</button>
       </div>
       <p class="row-sub" style="margin-top:8px;">Al enviarlo por WhatsApp elegís el contacto, así se lo podés mandar al alumno o a los padres.</p>
-    </div>
+    </section>
   `;
 }
 
@@ -1767,7 +2066,8 @@ function renderAlumnos(){
 
   const archivedCount = state.students.filter(s=>s.archived).length;
   if(archivedCount===0) showArchived = false;
-  const list = state.students.filter(s=>showArchived ? s.archived : !s.archived);
+  const list = state.students.filter(s=>showArchived ? s.archived : !s.archived).sort(byName);
+  const formOpen = editing || showStudentForm || !state.students.length;
   const rows = list.map(s=>{
     const st = paymentStatus(s.id);
     return `
@@ -1792,22 +2092,18 @@ function renderAlumnos(){
   }).join('');
 
   return `
-    <h2 class="section-title">Alumnos</h2>
-    <div class="form-row">
-      <div class="field">
-        <label>Buscar</label>
-        <input type="text" id="student-search" placeholder="Nombre del alumno">
-      </div>
-    </div>
+    <div class="page-head"><h2 class="section-title">Alumnos</h2>
+      ${formOpen ? '' : '<button type="button" class="btn" id="new-student">Nuevo alumno</button>'}</div>
+    ${formOpen ? `<section class="panel"><h3 class="calc-title">${editing ? 'Editar datos' : 'Nuevo alumno'}</h3>
     <form id="student-form">
       <div class="form-row">
         <div class="field">
           <label>Nombre</label>
-          <input type="text" name="name" required placeholder="Nombre del alumno" value="${editing ? escapeHtml(editing.name) : ''}">
+          <input type="text" name="name" required placeholder="Nombre del alumno" value="${editing ? escapeAttr(editing.name) : ''}">
         </div>
         <div class="field">
           <label>Teléfono (para WhatsApp)</label>
-          <input type="tel" name="phone" placeholder="Ej: 3415551234" value="${editing ? escapeHtml(editing.phone||'') : ''}">
+          <input type="tel" name="phone" placeholder="Ej: 3415551234" value="${editing ? escapeAttr(editing.phone||'') : ''}">
         </div>
       </div>
       <div class="form-row">
@@ -1849,78 +2145,97 @@ function renderAlumnos(){
       <div class="form-row">
         <div class="field">
           <label>Objetivo actual (opcional)</label>
-          <input type="text" name="objectives" placeholder="Ej: rendir First Certificate en noviembre" value="${editing ? escapeHtml(editing.objectives||'') : ''}">
+          <input type="text" name="objectives" placeholder="Ej: rendir First Certificate en noviembre" value="${editing ? escapeAttr(editing.objectives||'') : ''}">
         </div>
       </div>
       <button type="submit" class="btn">${editing ? 'Guardar cambios' : 'Agregar alumno'}</button>
-      ${editing ? '<button type="button" class="btn link" id="cancel-edit" style="margin-left:10px;">Cancelar edición</button>' : ''}
-    </form>
-    ${showArchived ? '<h3 class="calc-title" style="margin-top:22px;">Alumnos archivados</h3>' : ''}
+      ${state.students.length ? '<button type="button" class="btn link" id="cancel-edit" style="margin-left:10px;">Cancelar</button>' : ''}
+    </form></section>` : ''}
+    <section class="panel">
+    ${showArchived ? '<h3 class="calc-title">Alumnos archivados</h3>' : ''}
+    <input type="search" id="student-search" aria-label="Buscar alumno" placeholder="Buscar alumno">
     <div class="ledger" id="student-list">
       ${rows || `<div class="empty">${showArchived ? 'No hay alumnos archivados' : 'Todavía no cargaste alumnos'}</div>`}
     </div>
     ${archivedCount ? `<button type="button" class="btn link archive-toggle" id="toggle-archived">${showArchived ? '‹ Volver a alumnos activos' : `Ver archivados (${archivedCount})`}</button>` : ''}
+    </section>
   `;
 }
 
 /* ---------- PAGOS ---------- */
+function payMonthOptions(s, extra){
+  const cur = todayISO().slice(0,7);
+  return [...new Set([...owedMonths(s).map(d=>d.month), ...[-2,-1,0,1,2].map(n=>shiftMonth(cur, n)), ...(extra ? [extra] : [])])].sort();
+}
+// Propone el mes más viejo que debe; si está al día, el primero que falta pagar
+function suggestedMonth(s){
+  const due = owedMonths(s);
+  if(due.length) return due[0].month;
+  let m = todayISO().slice(0,7);
+  for(let i=0; i<12 && (!chargesMonth(s, m) || paidFor(s, m) > 0); i++) m = shiftMonth(m, 1);
+  return m;
+}
+function suggestedAmount(s, month){
+  if(isPorClase(s)) return Math.max(0, Math.round(claseBalance(s).saldo)) || '';
+  return Math.max(0, priceFor(s, month) - paidFor(s, month)) || '';
+}
 function renderPagos(){
   if(activeStudents().length===0){
     return `<h2 class="section-title">Pagos</h2><div class="empty">Cargá primero un alumno en la pestaña Alumnos</div>`;
   }
-  const options = activeStudents().map(s=>`<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
-  const selected = selectedPagoStudent = pickStudent(selectedPagoStudent);
-  const studentPayments = state.payments.filter(p=>p.studentId===selected).sort((a,b)=>b.date.localeCompare(a.date));
-  const total = studentPayments.reduce((sum,p)=>sum+Number(p.amount||0),0);
-  const last = studentPayments[0];
-
-  const rows = studentPayments.map(p=>`
-    <div class="row">
-      <div class="row-main">
-        <div class="row-name">${currency(p.amount)}</div>
-        <div class="row-sub">${formatDate(p.date)}${p.note ? ' · '+escapeHtml(p.note) : ''}</div>
-      </div>
-      <button class="icon-btn" data-del-payment="${p.id}">Eliminar</button>
-    </div>
-  `).join('');
-
-  const totalAlumnos = activeStudents().filter(st=>!isPorClase(st)).reduce((s,st)=>s+Number(st.price||0),0);
-  const selStudent = state.students.find(st=>st.id===selected);
-  const porClase = isPorClase(selStudent);
-  const bal = porClase ? claseBalance(selStudent) : null;
+  const editing = state.payments.find(p=>p.id===editingPaymentId) || null;
+  const selected = selectedPagoStudent = editing ? editing.studentId : pickStudent(selectedPagoStudent);
+  const student = state.students.find(x=>x.id===selected);
+  const choices = activeStudents().some(x=>x.id===selected) ? activeStudents() : [...activeStudents(), student];
+  const porClase = isPorClase(student);
+  const bal = porClase ? claseBalance(student) : null;
+  const month = porClase ? '' : (editing ? payMonth(editing) : suggestedMonth(student));
+  const cur = todayISO().slice(0,7);
+  const listMonth = pagoMonth || cur;
+  const list = state.payments.filter(p=>pagoFilter ? p.studentId===pagoFilter : p.date.slice(0,7)===listMonth)
+    .sort((a,b)=>b.date.localeCompare(a.date));
+  const nameOf = id => (state.students.find(x=>x.id===id) || {}).name || 'Alumno eliminado';
+  const totalAlumnos = activeStudents().filter(st=>!isPorClase(st)).reduce((t,st)=>t+Number(st.price||0),0);
 
   return `
-    <h2 class="section-title">Pagos</h2>
-    <div class="select-student">
-      <select id="pago-student-select">${options}</select>
-    </div>
-    <div class="summary">
-      <div class="card"><div class="num">${currency(total)}</div><div class="lbl">Total registrado</div></div>
-      <div class="card"><div class="num">${last ? formatDate(last.date) : '—'}</div><div class="lbl">Último pago</div></div>
-      ${porClase ? `<div class="card"><div class="num">${currency(Math.max(0, bal.saldo))}</div><div class="lbl">${bal.saldo < 0 ? 'Saldo a favor: '+currency(-bal.saldo) : 'Saldo pendiente'}</div></div>` : ''}
-    </div>
-    <form id="payment-form">
-      <div class="form-row">
-        <div class="field">
-          <label>Monto</label>
-          <input type="number" name="amount" min="0" step="1" required placeholder="0" value="${porClase && bal.saldo > 0 ? Math.round(bal.saldo) : ''}">
+    <div class="page-head"><h2 class="section-title">Pagos</h2>
+      <button type="button" class="btn secondary" id="go-raise">Aumentar precios</button></div>
+    <section class="panel">
+      <h3 class="calc-title">${editing ? 'Corregir un pago' : 'Registrar un pago'}</h3>
+      <form id="payment-form">
+        <div class="pay-grid">
+          <div class="field"><label for="pago-student-select">Alumno</label>
+            <select id="pago-student-select" ${editing ? 'disabled' : ''}>${choices.map(x=>`<option value="${x.id}">${escapeHtml(x.name)}</option>`).join('')}</select></div>
+          ${porClase ? '' : `<div class="field"><label for="pay-month">Mes que paga</label>
+            <select name="month" id="pay-month">${payMonthOptions(student, month).map(m=>`<option value="${m}" ${m===month ? 'selected':''}>${capFirst(monthLabel(m))}</option>`).join('')}</select></div>`}
+          <div class="field"><label for="pay-amount">Monto</label>
+            <input type="number" id="pay-amount" name="amount" min="0" step="1" required placeholder="0" value="${editing ? editing.amount : suggestedAmount(student, month)}"></div>
+          <div class="field"><label for="pay-date">Fecha</label>
+            <input type="date" id="pay-date" name="date" required value="${editing ? editing.date : todayISO()}"></div>
+          <div class="field"><label for="pay-note">Nota (opcional)</label>
+            <input type="text" id="pay-note" name="note" placeholder="Ej: transferencia" value="${editing ? escapeAttr(editing.note) : ''}"></div>
         </div>
-        <div class="field">
-          <label>Fecha</label>
-          <input type="date" name="date" required value="${todayISO()}">
-        </div>
+        ${porClase ? `<p class="row-sub">${bal.saldo > 0 ? `Debe ${currency(bal.saldo)} en clases sueltas` : bal.saldo < 0 ? `Saldo a favor: ${currency(-bal.saldo)}` : 'Está al día con las clases sueltas'}</p>` : ''}
+        <div class="form-actions"><button type="submit" class="btn">${editing ? 'Guardar cambios' : 'Registrar pago'}</button>
+        ${editing ? '<button type="button" class="btn link" id="cancel-payment-edit">Cancelar</button>' : ''}</div>
+      </form>
+    </section>
+    <section class="panel">
+      <div class="panel-head">
+        ${pagoFilter ? `<h3 class="calc-title">Pagos de ${escapeHtml(nameOf(pagoFilter))}</h3>` : `
+        <div class="month-nav"><button type="button" id="pago-prev" aria-label="Mes anterior">‹</button><h3 class="calc-title">${capFirst(monthLabel(listMonth))}</h3><button type="button" id="pago-next" aria-label="Mes siguiente" ${listMonth>=cur ? 'disabled':''}>›</button></div>`}
+        <select id="pago-filter" aria-label="Filtrar por alumno"><option value="">Todos los alumnos</option>${[...state.students].sort(byName).map(x=>`<option value="${x.id}" ${x.id===pagoFilter ? 'selected':''}>${escapeHtml(x.name)}</option>`).join('')}</select>
       </div>
-      <div class="form-row">
-        <div class="field">
-          <label>Nota (opcional)</label>
-          <input type="text" name="note" placeholder="Ej: clases de septiembre">
-        </div>
-      </div>
-      <button type="submit" class="btn">Registrar pago</button>
-    </form>
-    <div class="ledger">
-      ${rows || '<div class="empty">Todavía no hay pagos registrados</div>'}
-    </div>
+      ${list.map(p=>`
+        <div class="pay-row ${p.id===editingPaymentId ? 'editing':''}">
+          <span class="row-sub">${formatDate(p.date)}</span>
+          <b>${escapeHtml(nameOf(p.studentId))}</b>
+          <span class="row-sub pay-what">${[p.month ? capFirst(monthLabel(p.month)) : '', escapeHtml(p.note||'')].filter(Boolean).join(' · ')}</span>
+          <b class="pay-amount">${currency(p.amount)}</b>
+          <span class="pay-actions"><button type="button" class="icon-btn" data-edit-payment="${p.id}">Editar</button><button type="button" class="icon-btn" data-del-payment="${p.id}">Eliminar</button></span>
+        </div>`).join('') || '<div class="empty">No hay pagos registrados</div>'}
+      ${list.length ? `<div class="pay-total">Total <b>${currency(list.reduce((t,p)=>t+Number(p.amount||0),0))}</b></div>` : ''}
+    </section>
 
     <div class="calc-box">
       <h3 class="calc-title">Calculadora de aumentos</h3>
@@ -1964,8 +2279,8 @@ function renderRaise(){
   `).join('');
   return `
     <div class="calc-box">
-      <h3 class="calc-title">Aplicar aumento a los precios</h3>
-      <p class="row-sub" style="margin:-6px 0 14px;">Actualiza el precio de los alumnos que marques. Los pagos y las clases ya registrados no cambian.</p>
+      <h3 class="calc-title" id="raise-title">Aplicar aumento a los precios</h3>
+      <p class="row-sub" style="margin:-6px 0 14px;">Actualiza el precio de los alumnos que marques. Corre desde este mes, o desde el siguiente si ya lo pagó.</p>
       <div class="form-row">
         <div class="field">
           <label>% de aumento</label>
@@ -2006,6 +2321,7 @@ function renderAsistencia(){
     <div class="row">
       <div class="row-main">
         <div class="row-name">${formatDate(a.date)}</div>
+        ${a.status==='reprogramada' && a.newDate ? `<div class="row-sub">${movedText(a)}</div>` : ''}
         ${a.note ? `<div class="row-note">${escapeHtml(a.note)}</div>` : ''}
       </div>
       <span class="badge ${statusClass[a.status]}">${statusLabel[a.status]}</span>
@@ -2014,7 +2330,8 @@ function renderAsistencia(){
   `).join('');
 
   return `
-    <h2 class="section-title">Asistencia</h2>
+    <div class="page-head"><h2 class="section-title">Asistencia</h2></div>
+    <section class="panel">
     <div class="select-student">
       <select id="asis-student-select">${options}</select>
     </div>
@@ -2030,10 +2347,14 @@ function renderAsistencia(){
         <button type="button" class="att-btn ausente" data-status="ausente">Ausente</button>
         <button type="button" class="att-btn reprogramada" data-status="reprogramada">Reprogramada</button>
       </div>
+      <div class="form-row" id="att-move" style="margin-top:10px;" hidden>
+        <div class="field"><label>Nueva fecha (si ya la sabés)</label><input type="date" name="newDate"></div>
+        <div class="field"><label>Horario</label><input type="time" name="newTime"></div>
+      </div>
       <div class="form-row" style="margin-top:10px;">
         <div class="field">
-          <label>Nota (opcional — motivo o nueva fecha)</label>
-          <input type="text" name="note" placeholder="Ej: se pasa al jueves">
+          <label>Nota (opcional)</label>
+          <input type="text" name="note" placeholder="Ej: avisó que estaba enfermo">
         </div>
       </div>
       <button type="submit" class="btn">Guardar</button>
@@ -2041,6 +2362,7 @@ function renderAsistencia(){
     <div class="ledger" style="margin-top:8px;">
       ${rows || '<div class="empty">Todavía no hay registros de asistencia</div>'}
     </div>
+    </section>
     ${renderOffDays()}
   `;
 }
@@ -2058,7 +2380,7 @@ function renderOffDays(){
     </div>
   `).join('');
   return `
-    <div class="section-block">
+    <section class="panel">
       <h3 class="calc-title">Feriados y vacaciones</h3>
       <p class="row-sub" style="margin:0 0 12px;">Los días que cargues acá no muestran clases en "Hoy".</p>
       <form id="off-form">
@@ -2083,7 +2405,7 @@ function renderOffDays(){
       <div class="ledger" style="margin-top:14px;">
         ${rows || '<div class="empty">No cargaste feriados ni vacaciones</div>'}
       </div>
-    </div>
+    </section>
   `;
 }
 
@@ -2131,7 +2453,8 @@ function renderSeguimiento(){
   `).join('');
 
   return `
-    <h2 class="section-title">Seguimiento</h2>
+    <div class="page-head"><h2 class="section-title">Seguimiento</h2></div>
+    <section class="panel">
     <div class="select-student">
       <select id="seg-student-select">${options}</select>
     </div>
@@ -2145,8 +2468,9 @@ function renderSeguimiento(){
       </div>
       <button type="submit" class="btn small">Guardar objetivo</button>
     </form>
+    </section>
 
-    <div class="section-block">
+    <section class="panel">
       <h3 class="calc-title">Temas dados</h3>
       <form id="topic-form">
         ${editTopic ? '<div class="edit-banner">Corrigiendo un tema</div>' : ''}
@@ -2157,7 +2481,7 @@ function renderSeguimiento(){
           </div>
           <div class="field">
             <label>Tema</label>
-            <input type="text" name="topic" required placeholder="Ej: present perfect, vocabulario de viajes" value="${editTopic ? escapeHtml(editTopic.topic) : ''}">
+            <input type="text" name="topic" required placeholder="Ej: present perfect, vocabulario de viajes" value="${editTopic ? escapeAttr(editTopic.topic) : ''}">
           </div>
         </div>
         ${editTopic ? `
@@ -2175,9 +2499,9 @@ function renderSeguimiento(){
       <div class="ledger" style="margin-top:14px;">
         ${topicRows || '<div class="empty">Todavía no hay temas cargados</div>'}
       </div>
-    </div>
+    </section>
 
-    <div class="section-block">
+    <section class="panel">
       <h3 class="calc-title">Notas de evaluaciones</h3>
       <form id="grade-form">
         ${editGrade ? '<div class="edit-banner">Corrigiendo una nota</div>' : ''}
@@ -2188,13 +2512,13 @@ function renderSeguimiento(){
           </div>
           <div class="field">
             <label>Nota / calificación</label>
-            <input type="text" name="grade" required placeholder="Ej: 9, o 'Muy bueno'" value="${editGrade ? escapeHtml(editGrade.grade) : ''}">
+            <input type="text" name="grade" required placeholder="Ej: 9, o 'Muy bueno'" value="${editGrade ? escapeAttr(editGrade.grade) : ''}">
           </div>
         </div>
         <div class="form-row">
           <div class="field">
             <label>Comentario (opcional)</label>
-            <input type="text" name="comment" placeholder="Ej: mejoró mucho el listening" value="${editGrade ? escapeHtml(editGrade.comment||'') : ''}">
+            <input type="text" name="comment" placeholder="Ej: mejoró mucho el listening" value="${editGrade ? escapeAttr(editGrade.comment||'') : ''}">
           </div>
         </div>
         ${editGrade ? `
@@ -2212,7 +2536,7 @@ function renderSeguimiento(){
       <div class="ledger" style="margin-top:14px;">
         ${gradeRows || '<div class="empty">Todavía no hay notas cargadas</div>'}
       </div>
-    </div>
+    </section>
   `;
 }
 
@@ -2245,11 +2569,15 @@ function attachHandlers(){
         const s = state.students.find(s=>s.id===editingStudentId);
         delete s.day;
         delete s.time;
-        Object.assign(s, data);
+        const {price, ...rest} = data;
+        if(billing !== (isPorClase(s) ? 'clase' : 'mensual')) s.price = Number(price);
+        else setPrice(s, price);
+        Object.assign(s, rest);
         editingStudentId = null;
       } else {
         state.students.push({id: uid(), ...data});
       }
+      showStudentForm = false;
       saveData();
       render();
     });
@@ -2307,9 +2635,32 @@ function attachHandlers(){
   if(cancelEdit){
     cancelEdit.addEventListener('click', ()=>{
       editingStudentId = null;
+      showStudentForm = false;
       render();
     });
   }
+  const newStudent = document.getElementById('new-student');
+  if(newStudent) newStudent.addEventListener('click', ()=>{
+    showStudentForm = true;
+    render();
+    document.querySelector('#student-form [name="name"]').focus();
+  });
+  document.querySelectorAll('[data-no-charge]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const s = state.students.find(x=>x.id===btn.dataset.student), m = btn.dataset.noCharge;
+      s.noCharge = (s.noCharge||[]).includes(m) ? s.noCharge.filter(x=>x!==m) : [...(s.noCharge||[]), m];
+      saveData();
+      render();
+    });
+  });
+  document.querySelectorAll('[data-pay-student]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      selectedPagoStudent = btn.dataset.payStudent;
+      switchTab('pagos');
+      window.scrollTo({top:0});
+      document.getElementById('pay-amount').focus();
+    });
+  });
 
   document.querySelectorAll('[data-edit-student]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
@@ -2351,6 +2702,7 @@ function attachHandlers(){
       const s = state.students.find(x=>x.id===btn.dataset.archiveStudent);
       if(!confirm(`¿Archivar a ${s.name}? Se guarda todo su historial y lo podés reactivar cuando quieras.`)) return;
       s.archived = true;
+      s.archivedMonth = todayISO().slice(0,7);
       saveData();
       render();
     });
@@ -2358,7 +2710,12 @@ function attachHandlers(){
   document.querySelectorAll('[data-unarchive-student]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const s = state.students.find(x=>x.id===btn.dataset.unarchiveStudent);
+      // Los meses que estuvo archivado no se cobran
+      const cur = todayISO().slice(0,7), skip = new Set(s.noCharge||[]);
+      for(let m = s.archivedMonth ? shiftMonth(s.archivedMonth, 1) : DEBT_FROM; m < cur; m = shiftMonth(m, 1)) skip.add(m);
+      if(skip.size) s.noCharge = [...skip];
       delete s.archived;
+      delete s.archivedMonth;
       saveData();
       render();
     });
@@ -2397,6 +2754,7 @@ function attachHandlers(){
   // Ficha
   document.querySelectorAll('[data-open-student]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
+      if(activeTab !== 'alumnos') switchTab('alumnos');
       viewingStudentId = btn.dataset.openStudent;
       editingStudentId = null;
       reportMonth = null;
@@ -2415,7 +2773,6 @@ function attachHandlers(){
   // Resumen: navegación de meses
   const mPrev = document.getElementById('month-prev');
   const mNext = document.getElementById('month-next');
-  const mToday = document.getElementById('month-today');
   const curMonth = todayISO().slice(0,7);
   if(mPrev) mPrev.addEventListener('click', ()=>{
     viewMonth = shiftMonth(viewMonth || curMonth, -1);
@@ -2426,26 +2783,48 @@ function attachHandlers(){
     viewMonth = next >= curMonth ? null : next;
     render();
   });
-  if(mToday) mToday.addEventListener('click', ()=>{ viewMonth = null; render(); });
+  document.querySelectorAll('[data-day]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const d = btn.dataset.day;
+      selectedDay = d==='hoy' || d===todayISO() ? null : d;
+      movingClass = null;
+      render();
+    });
+  });
 
-  // Resumen: asistencia rápida de hoy
+  // Hoy: marcar o reprogramar una clase
   document.querySelectorAll('[data-quick-att]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
-      const studentId = btn.dataset.quickAtt;
-      const status = btn.dataset.status;
-      const today = todayISO();
-      const rec = state.attendance.find(a=>a.studentId===studentId && a.date===today);
-      if(rec){
-        if(rec.status===status) return;
-        rec.status = status;
-        priceAttendance(rec);
-      } else {
-        state.attendance.push(priceAttendance({id: uid(), studentId, date: today, status, note: ''}));
+      const {quickAtt: id, date, status} = btn.dataset;
+      if(status === 'reprogramada'){
+        const key = `${id}|${date}`;
+        movingClass = movingClass===key ? null : key;
+        render();
+        const input = document.getElementById('move-date');
+        if(input) input.focus();
+        return;
       }
+      movingClass = null;
+      setAttendance(id, date, status);
       saveData();
       render();
     });
   });
+  const moveForm = document.querySelector('[data-move-form]');
+  if(moveForm){
+    moveForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const [id, date] = moveForm.dataset.moveForm.split('|');
+      const fd = new FormData(moveForm), newDate = fd.get('newDate');
+      const problem = moveProblem(id, date, newDate);
+      if(problem){ alert(problem); return; }
+      setAttendance(id, date, 'reprogramada', newDate ? {newDate, newTime: fd.get('newTime') || ''} : {});
+      movingClass = null;
+      saveData();
+      render();
+    });
+    document.getElementById('move-cancel').addEventListener('click', ()=>{ movingClass = null; render(); });
+  }
 
   // Pagos
   const pagoSelect = document.getElementById('pago-student-select');
@@ -2462,22 +2841,50 @@ function attachHandlers(){
     paymentForm.addEventListener('submit', e=>{
       e.preventDefault();
       const fd = new FormData(paymentForm);
-      state.payments.push({
-        id: uid(),
-        studentId: pagoSelect.value,
-        amount: fd.get('amount'),
-        date: fd.get('date'),
-        note: fd.get('note').trim()
-      });
+      const data = {amount: fd.get('amount'), date: fd.get('date'), note: fd.get('note').trim()};
+      if(fd.get('month')) data.month = fd.get('month');
+      const editing = state.payments.find(p=>p.id===editingPaymentId);
+      if(editing) Object.assign(editing, data);
+      else state.payments.push({id: uid(), studentId: pagoSelect.value, ...data});
+      editingPaymentId = null;
       saveData();
       render();
     });
+    const monthSelect = document.getElementById('pay-month');
+    if(monthSelect) monthSelect.addEventListener('change', ()=>{
+      if(editingPaymentId) return;
+      const st = state.students.find(x=>x.id===pagoSelect.value);
+      document.getElementById('pay-amount').value = suggestedAmount(st, monthSelect.value);
+    });
+    const cancel = document.getElementById('cancel-payment-edit');
+    if(cancel) cancel.addEventListener('click', ()=>{ editingPaymentId = null; render(); });
+    document.getElementById('pago-filter').addEventListener('change', e=>{ pagoFilter = e.target.value; render(); });
+    const step = n => ()=>{
+      const cur = todayISO().slice(0,7), m = shiftMonth(pagoMonth || cur, n);
+      pagoMonth = m >= cur ? null : m;
+      render();
+    };
+    const prev = document.getElementById('pago-prev');
+    if(prev){ prev.addEventListener('click', step(-1)); document.getElementById('pago-next').addEventListener('click', step(1)); }
+    document.getElementById('go-raise').addEventListener('click', ()=>{
+      const t = document.getElementById('raise-title');
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+      else alert('Primero cargá el precio de algún alumno');
+    });
   }
+  document.querySelectorAll('[data-edit-payment]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      editingPaymentId = btn.dataset.editPayment;
+      render();
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
 
   document.querySelectorAll('[data-del-payment]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       if(!confirm('¿Eliminar este pago?')) return;
       state.payments = state.payments.filter(p=>p.id!==btn.dataset.delPayment);
+      if(editingPaymentId === btn.dataset.delPayment) editingPaymentId = null;
       saveData();
       render();
     });
@@ -2517,7 +2924,7 @@ function attachHandlers(){
       if(!chosen.length){ alert('Marcá al menos un alumno'); return; }
       const n = chosen.length;
       if(!confirm(`¿Aumentar ${pct}% el precio de ${n} ${n===1 ? 'alumno' : 'alumnos'}?`)) return;
-      chosen.forEach(st=>{ st.price = newPrice(st); });
+      chosen.forEach(st=>setPrice(st, newPrice(st)));
       saveData();
       render();
       alert('¡Listo! Precios actualizados.');
@@ -2578,6 +2985,7 @@ function attachHandlers(){
         attendanceStatusChoice = btn.dataset.status;
         attChoice.querySelectorAll('.att-btn').forEach(b=>b.classList.remove('chosen'));
         btn.classList.add('chosen');
+        document.getElementById('att-move').hidden = attendanceStatusChoice !== 'reprogramada';
       });
     });
   }
@@ -2587,13 +2995,13 @@ function attachHandlers(){
     attendanceForm.addEventListener('submit', e=>{
       e.preventDefault();
       const fd = new FormData(attendanceForm);
-      state.attendance.push(priceAttendance({
-        id: uid(),
-        studentId: asisSelect.value,
-        date: fd.get('date'),
-        status: attendanceStatusChoice,
-        note: fd.get('note').trim()
-      }));
+      const id = asisSelect.value, date = fd.get('date');
+      const newDate = attendanceStatusChoice==='reprogramada' ? fd.get('newDate') : '';
+      const problem = moveProblem(id, date, newDate);
+      if(problem){ alert(problem); return; }
+      if(state.attendance.some(a=>a.studentId===id && a.date===date)
+        && !confirm('Ya hay una clase cargada ese día para este alumno. ¿La reemplazo?')) return;
+      setAttendance(id, date, attendanceStatusChoice, {note: fd.get('note').trim(), ...(newDate ? {newDate, newTime: fd.get('newTime') || ''} : {})});
       saveData();
       render();
     });
@@ -2774,14 +3182,14 @@ document.getElementById('undo-btn').addEventListener('click', ()=>{
 const TUTORIAL = [
   {e:'👋', t:'¡Bienvenida a tu cuaderno!', b:['Acá tenés todo en un solo lugar: alumnos, pagos, asistencia y seguimiento.', 'Te muestro en un minuto cómo usarlo.'], tip:'Todo se guarda solo en la nube, y lo ves igual desde el celu o la compu.'},
   {e:'🧑‍🎓', t:'Cargá a tus alumnos', b:['En <b>Alumnos</b> completás nombre, teléfono, fecha de inicio, días, horario y precio.', 'En <b>Forma de cobro</b> elegís si paga por mes o por clase suelta.'], tip:'Tocá el nombre de un alumno para abrir su ficha con todo su historial.'},
-  {e:'📅', t:'Tu día en "Hoy"', b:['En <b>Resumen</b> aparecen los alumnos que tienen clase hoy, ordenados por horario.', 'Marcás Presente, Ausente o Reprogramada con un toque.'], tip:'Si te equivocás, tocá otro botón y se corrige.'},
-  {e:'💰', t:'Pagos', b:['En <b>Pagos</b> registrás lo que te pagan. A los alumnos por clase la app les calcula el saldo y te completa el monto.', 'Los que deben aparecen en el Resumen, con un botón para recordarles por WhatsApp.'], tip:'Para que funcione el WhatsApp, cargá el teléfono con la característica y sin el 15.'},
+  {e:'📅', t:'Tu día en "Hoy"', b:['En <b>Hoy</b> ves las clases del día y la semana completa. Tocá otro día para ver sus clases.', 'Marcás Presente o Ausente con un toque. Con <b>Reprogramar</b> elegís la nueva fecha y la clase aparece sola ese día.'], tip:'Si te equivocás, tocá otro botón y se corrige.'},
+  {e:'💰', t:'Pagos', b:['En <b>Pagos</b> registrás lo que te pagan. A los alumnos por clase la app les calcula el saldo y te completa el monto.', 'En los mensuales elegís qué mes te están pagando. Lo que quede sin pagar sigue en <b>Falta cobrar</b> aunque cambie el mes.', 'Si un mes no se cobra, marcalo en la ficha del alumno, en Meses sin cobro.'], tip:'Para que funcione el WhatsApp, cargá el teléfono con la característica y sin el 15.'},
   {e:'📝', t:'Seguimiento', b:['En <b>Seguimiento</b> anotás el objetivo de cada alumno, los temas que van viendo y las notas de las evaluaciones.'], tip:'Con eso se arma solo el informe mensual.'},
   {e:'📘', t:'Informe mensual', b:['Al final de la ficha de cada alumno elegís el mes y la app arma un resumen de clases, temas y notas.', 'Lo mandás por WhatsApp al alumno o a los padres.'], tip:''},
-  {e:'🌴', t:'Feriados y vacaciones', b:['En <b>Asistencia</b>, abajo de todo, cargás los días sin clase.', 'Esos días "Hoy" no muestra clases, y en el Resumen ves cuándo es tu próximo descanso.'], tip:''},
-  {e:'📌', t:'Anotaciones', b:['En el papelito amarillo anotás lo que quieras tener en cuenta, como las vacaciones de un alumno.', 'En la compu está al costado del cuaderno. En el celu se abre con el botón <b>Anotaciones</b>.'], tip:'Se guarda solo mientras escribís.'},
+  {e:'🌴', t:'Feriados y vacaciones', b:['En <b>Asistencia</b>, abajo de todo, cargás los días sin clase.', 'Esos días "Hoy" no muestra clases, y ahí mismo ves cuándo es tu próximo descanso.'], tip:''},
+  {e:'📌', t:'Anotaciones', b:['En el papelito rosa anotás lo que quieras tener en cuenta, como las vacaciones de un alumno.', 'En la compu está siempre a la derecha. En el celu se abre con el botón <b>Anotaciones</b>.'], tip:'Se guarda solo mientras escribís.'},
   {e:'🗂️', t:'Archivar alumnos', b:['Cuando un alumno deja, en vez de borrarlo tocá <b>Archivar</b>. Desaparece de las listas pero conserva todo.', 'Si vuelve, lo encontrás en "Ver archivados" y lo reactivás.'], tip:''},
-  {e:'✨', t:'¡Listo!', b:['Abajo de todo está la copia de seguridad, por si alguna vez la necesitás.'], tip:'Podés volver a ver esta guía cuando quieras tocando el <b>?</b> de arriba.'}
+  {e:'✨', t:'¡Listo!', b:['En el menú está la copia de seguridad, por si alguna vez la necesitás. En el celu, abajo de todo.'], tip:'Podés volver a ver esta guía cuando quieras tocando el <b>?</b> de arriba.'}
 ];
 let tutStep = 0;
 function showTutorial(){
@@ -2811,7 +3219,8 @@ function maybeShowTutorial(){
   try{ seen = localStorage.getItem('cuaderno-guia-vista') === '1'; }catch(e){}
   if(!seen) showTutorial();
 }
-document.getElementById('help-btn').addEventListener('click', showTutorial);
+document.querySelectorAll('#help-btn, .help-open').forEach(b=>b.addEventListener('click', showTutorial));
+document.querySelectorAll('.backup-open').forEach(b=>b.addEventListener('click', ()=>document.getElementById('backup-dialog').showModal()));
 document.getElementById('tut-skip').addEventListener('click', closeTutorial);
 document.getElementById('tut-prev').addEventListener('click', ()=>{ if(tutStep>0){ tutStep--; drawTutorial(); } });
 document.getElementById('tut-next').addEventListener('click', ()=>{
@@ -2859,7 +3268,8 @@ function setupBackup(){
           state.offDays = parsed.offDays || [];
           if(typeof parsed.notes === 'string') state.notes = parsed.notes;
           showNotes(true);
-          saveData();
+          replaceAll();
+          document.getElementById('backup-dialog').close();
           render();
         }catch(e){
           alert('No se pudo leer el archivo. ¿Es un backup válido?');
