@@ -1215,8 +1215,8 @@ body:has(#book[hidden]) #postit-open{display:none;}
 <div class="login" id="login" hidden>
   <form class="login-card" id="login-form">
     <h1>Cuaderno de clases</h1>
-    <p class="row-sub">Entrá con tu mail y tu contraseña.</p>
-    <div class="field"><label for="login-email">Mail</label><input type="email" id="login-email" autocomplete="username" required></div>
+    <p class="row-sub">Entrá con tu usuario y tu contraseña.</p>
+    <div class="field"><label for="login-email">Usuario o mail</label><input type="text" id="login-email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
     <div class="field"><label for="login-pass">Contraseña</label><input type="password" id="login-pass" autocomplete="current-password" required></div>
     <p class="login-msg" id="login-msg" role="alert"></p>
     <button type="submit" class="btn" id="login-btn">Entrar</button>
@@ -3311,6 +3311,11 @@ function setupBackup(){
 }
 /* ---------- INGRESO ---------- */
 const auth = getAuth(fbApp);
+// El usuario es lo que va antes de @gmail.com. Con otro proveedor hay que poner el mail completo.
+function loginEmail(){
+  const v = document.getElementById('login-email').value.trim();
+  return v && !v.includes('@') ? v + '@gmail.com' : v;
+}
 const loginMsg = document.getElementById('login-msg');
 let started = false;
 onAuthStateChanged(auth, user=>{
@@ -3319,10 +3324,10 @@ onAuthStateChanged(auth, user=>{
   if(user && !started){ started = true; render(); subscribeToData(); }
 });
 const LOGIN_ERRORS = {
-  'auth/invalid-credential': 'El mail o la contraseña no coinciden.',
-  'auth/wrong-password': 'El mail o la contraseña no coinciden.',
-  'auth/user-not-found': 'El mail o la contraseña no coinciden.',
-  'auth/invalid-email': 'Revisá el mail, parece incompleto.',
+  'auth/invalid-credential': 'El usuario o la contraseña no coinciden.',
+  'auth/wrong-password': 'El usuario o la contraseña no coinciden.',
+  'auth/user-not-found': 'El usuario o la contraseña no coinciden.',
+  'auth/invalid-email': 'Revisá el usuario, parece mal escrito.',
   'auth/too-many-requests': 'Hubo muchos intentos. Esperá unos minutos y probá de nuevo.',
   'auth/network-request-failed': 'No hay conexión. Probá cuando vuelva internet.'
 };
@@ -3333,17 +3338,17 @@ document.getElementById('login-form').addEventListener('submit', async e=>{
   btn.disabled = true;
   loginMsg.textContent = '';
   try{
-    await signInWithEmailAndPassword(auth, document.getElementById('login-email').value.trim(), pass.value);
+    await signInWithEmailAndPassword(auth, loginEmail(), pass.value);
     pass.value = '';
   }catch(err){ loginMsg.textContent = loginError(err); }
   btn.disabled = false;
 });
 document.getElementById('login-reset').addEventListener('click', async ()=>{
   const email = document.getElementById('login-email');
-  if(!email.value.trim() || !email.checkValidity()){ loginMsg.textContent = 'Escribí primero tu mail.'; email.focus(); return; }
+  if(!loginEmail()){ loginMsg.textContent = 'Escribí primero tu usuario o mail.'; email.focus(); return; }
   try{
-    await sendPasswordResetEmail(auth, email.value.trim());
-    loginMsg.textContent = 'Si el mail está registrado, te llega un enlace para cambiar la contraseña. Mirá también en spam.';
+    await sendPasswordResetEmail(auth, loginEmail());
+    loginMsg.textContent = 'Si el usuario existe, te llega al mail un enlace para cambiar la contraseña. Mirá también en spam.';
   }catch(err){ loginMsg.textContent = loginError(err); }
 });
 document.querySelectorAll('.logout').forEach(b=>b.addEventListener('click', async ()=>{
