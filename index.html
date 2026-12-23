@@ -1199,11 +1199,32 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--v2-red); outline-of
   .stage{display:grid; grid-template-columns:minmax(0,1fr) clamp(280px,23vw,350px); gap:28px; align-items:start;}
   .rail{position:sticky; top:32px; display:grid; gap:22px;}
 }
+.login{display:grid; place-items:center; min-height:calc(100vh - 60px); min-height:calc(100dvh - 60px); padding:20px;}
+.login-card{display:grid; gap:16px; width:min(390px,100%); padding:30px 28px 22px; border:1px solid #e6dcd2; border-radius:16px; background:#fffdfa;}
+.login-card h1{margin:0; font-family:'Fraunces',Georgia,serif; font-size:29px; font-weight:600; letter-spacing:-.03em; color:#8f2230;}
+.login-card .row-sub{margin:-8px 0 4px; font-size:14px;}
+.login-card input{width:100%; font-size:16px;}
+.login-msg{margin:0; font-size:14px; color:#8f2230;}
+.login-msg:empty{display:none;}
+body:has(#book[hidden]) #postit-open{display:none;}
+.login-card .btn{width:100%; justify-content:center;}
 </style>
 </head>
 <body>
 
-<div class="book">
+<div class="login" id="login" hidden>
+  <form class="login-card" id="login-form">
+    <h1>Cuaderno de clases</h1>
+    <p class="row-sub">Entrá con tu mail y tu contraseña.</p>
+    <div class="field"><label for="login-email">Mail</label><input type="email" id="login-email" autocomplete="username" required></div>
+    <div class="field"><label for="login-pass">Contraseña</label><input type="password" id="login-pass" autocomplete="current-password" required></div>
+    <p class="login-msg" id="login-msg" role="alert"></p>
+    <button type="submit" class="btn" id="login-btn">Entrar</button>
+    <button type="button" class="btn link" id="login-reset">Olvidé mi contraseña</button>
+  </form>
+</div>
+
+<div class="book" id="book" hidden>
   <div class="side">
   <div class="cover">
     <span id="save-indicator">Guardado ✓</span>
@@ -1222,6 +1243,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--v2-red); outline-of
   <div class="side-foot">
     <button type="button" class="backup-open"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 18h.01" /> <path d="M12 2v8" /> <path d="m15 7-3 3-3-3" /> <path d="M6 18h.01" /> <rect x="2" y="14" width="20" height="8" rx="2" /> </svg>Copia de seguridad</button>
     <button type="button" class="help-open"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /> </svg>Guía de uso</button>
+    <button type="button" class="logout"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /> </svg>Cerrar sesión</button>
   </div>
   </div>
 
@@ -1239,6 +1261,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--v2-red); outline-of
       <div id="rail-cobrar"></div>
     </div>
     <button type="button" class="btn link backup-open backup-mobile">Copia de seguridad</button>
+    <button type="button" class="btn link logout backup-mobile">Cerrar sesión</button>
   </div>
 </div>
 
@@ -1278,7 +1301,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--v2-red); outline-of
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, setDoc, writeBatch, arrayUnion, arrayRemove, onSnapshot } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, setDoc, writeBatch, arrayUnion, arrayRemove, onSnapshot, waitForPendingWrites, terminate, clearIndexedDbPersistence } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyD5aq_aSrT3wB2etn0O9CKUQz1wpVGXxFc",
@@ -1378,6 +1402,11 @@ function subscribeToData(){
     if(first) maybeShowTutorial();
   }, err=>{
     console.error('Error de sincronización', err);
+    if(err.code === 'permission-denied'){
+      document.getElementById('main').innerHTML = '<div class="empty">Esta cuenta no tiene permiso para ver el cuaderno. Cerrá sesión y entrá con la cuenta correcta.</div>';
+      dataLoaded = false;
+      postitText.disabled = true;
+    }
     flashSaved('No se pudo sincronizar');
   });
 }
@@ -3280,8 +3309,55 @@ function setupBackup(){
     });
   }
 }
+/* ---------- INGRESO ---------- */
+const auth = getAuth(fbApp);
+const loginMsg = document.getElementById('login-msg');
+let started = false;
+onAuthStateChanged(auth, user=>{
+  document.getElementById('login').hidden = !!user;
+  document.getElementById('book').hidden = !user;
+  if(user && !started){ started = true; render(); subscribeToData(); }
+});
+const LOGIN_ERRORS = {
+  'auth/invalid-credential': 'El mail o la contraseña no coinciden.',
+  'auth/wrong-password': 'El mail o la contraseña no coinciden.',
+  'auth/user-not-found': 'El mail o la contraseña no coinciden.',
+  'auth/invalid-email': 'Revisá el mail, parece incompleto.',
+  'auth/too-many-requests': 'Hubo muchos intentos. Esperá unos minutos y probá de nuevo.',
+  'auth/network-request-failed': 'No hay conexión. Probá cuando vuelva internet.'
+};
+const loginError = e => LOGIN_ERRORS[e.code] || `No se pudo entrar (${e.code || 'error'}).`;
+document.getElementById('login-form').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const btn = document.getElementById('login-btn'), pass = document.getElementById('login-pass');
+  btn.disabled = true;
+  loginMsg.textContent = '';
+  try{
+    await signInWithEmailAndPassword(auth, document.getElementById('login-email').value.trim(), pass.value);
+    pass.value = '';
+  }catch(err){ loginMsg.textContent = loginError(err); }
+  btn.disabled = false;
+});
+document.getElementById('login-reset').addEventListener('click', async ()=>{
+  const email = document.getElementById('login-email');
+  if(!email.value.trim() || !email.checkValidity()){ loginMsg.textContent = 'Escribí primero tu mail.'; email.focus(); return; }
+  try{
+    await sendPasswordResetEmail(auth, email.value.trim());
+    loginMsg.textContent = 'Si el mail está registrado, te llega un enlace para cambiar la contraseña. Mirá también en spam.';
+  }catch(err){ loginMsg.textContent = loginError(err); }
+});
+document.querySelectorAll('.logout').forEach(b=>b.addEventListener('click', async ()=>{
+  if(!confirm('¿Cerrar sesión en este dispositivo?')) return;
+  saveNotes();
+  // Lo que se cargó sin señal tiene que subir antes de borrar la copia de este dispositivo
+  const done = await Promise.race([waitForPendingWrites(db).then(()=>true, ()=>false), new Promise(ok=>setTimeout(()=>ok(false), 5000))]);
+  if(!done){ alert('Hay cambios sin subir. Conectate a internet y probá de nuevo.'); return; }
+  await signOut(auth);
+  try{ await terminate(db); await clearIndexedDbPersistence(db); }catch(e){ console.error('No se pudo borrar la copia local', e); }
+  location.reload();
+}));
+
 setupBackup();
-subscribeToData();
 </script>
 </body>
 </html>
